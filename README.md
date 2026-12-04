@@ -194,6 +194,7 @@ endpoints for checking on the service at a glance:
 - `GET /status` — an HTML page listing the configured devices, per-device and
   total success/error command counts, and the most recent commands (time,
   device, command, result, detail).
+
 - `GET /stats` — the same data as JSON, for scripts or monitoring:
 
   ```json
@@ -244,6 +245,7 @@ things in this API exist specifically to accommodate that:
    correct — "set this resource to this value"), but any client that can
    only do `GET`/`POST` can use `POST` with the exact same body and get
    identical behavior.
+
 2. **The bearer token can be passed in-band instead of as a header**, as a
    fallback that's only checked when no valid `Authorization` header is
    present. This follows [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)
