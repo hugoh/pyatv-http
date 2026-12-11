@@ -3,7 +3,7 @@ description = "Run tests"
 run = "uv run pytest"
 
 [tools]
-uv = "0.13.12"
+uv = "0.13.13"
 hk = "2.15.0"
 biome = "2.6.10"
 jactionlint = "2.7.0"
