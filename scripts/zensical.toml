@@ -1,0 +1,24 @@
+[project]
+site_name = "pyatv-http"
+site_description = "HTTP interface for controlling Apple TVs via pyatv"
+site_url = "https://pyatv-http.larve.net/"
+repo_url = "https://github.com/hugoh/pyatv-http"
+repo_name = "hugoh/pyatv-http"
+docs_dir = "src"
+site_dir = "site"
+nav = [{ "Guide" = "index.md" }, { "API" = "api.html" }]
+
+[project.theme]
+features = ["content.code.copy", "navigation.tabs", "toc.follow"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
