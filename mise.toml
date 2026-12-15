@@ -2,6 +2,22 @@
 description = "Run tests"
 run = "uv run pytest"
 
+[tasks.pages-build]
+description = "Build the documentation site into site/: the README and the API reference"
+run = """
+set -eu
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/src"
+{ printf -- '---\\nhide:\\n  - navigation\\n---\\n\\n'; cat README.md; } >"$work/src/index.md"
+uv run python scripts/export_openapi.py >"$work/openapi.json"
+npx -y @redocly/cli@latest build-docs "$work/openapi.json" -o "$work/src/api.html"
+cp scripts/zensical.toml "$work/"
+(cd "$work" && uvx --from 'zensical>=0.1.6' zensical build --clean --strict)
+rm -rf site
+cp -r "$work/site" site
+"""
+
 [tools]
 uv = "0.13.13"
 hk = "2.15.0"

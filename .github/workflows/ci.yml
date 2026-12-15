@@ -23,6 +23,7 @@ jobs:
       - uses: hugoh/gh-workflows/setup@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
       - run: uv sync
       - run: uv run pytest
+      - run: mise run pages-build
       - uses: hugoh/gh-workflows/hk-check@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
 
   ci-gate:
@@ -96,37 +97,10 @@ jobs:
   publish-docs:
     needs: release
     if: needs.release.outputs.new_tag != ''
-    timeout-minutes: 5
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    uses: hugoh/gh-workflows/.github/workflows/pages.yml@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
+    with:
+      ref: ${{ needs.release.outputs.new_tag }}
     permissions:
+      contents: read
       pages: write
       id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-          ref: ${{ needs.release.outputs.new_tag }}
-
-      - uses: hugoh/gh-workflows/setup@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
-
-      - name: Export OpenAPI schema
-        run: uv run python scripts/export_openapi.py > openapi.json
-
-      - name: Render static API docs
-        run: npx -y @redocly/cli@latest build-docs openapi.json -o public/index.html
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
-        with:
-          enablement: true
-
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
-        with:
-          path: public
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
