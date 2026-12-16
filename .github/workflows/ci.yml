@@ -20,11 +20,11 @@ jobs:
       packages: read
       statuses: write
     steps:
-      - uses: hugoh/gh-workflows/setup@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
+      - uses: hugoh/gh-workflows/setup@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
       - run: uv sync
       - run: uv run pytest
       - run: mise run pages-build
-      - uses: hugoh/gh-workflows/hk-check@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
+      - uses: hugoh/gh-workflows/hk-check@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
 
   ci-gate:
     if: always()
@@ -86,7 +86,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.new_tag }}
 
-      - uses: hugoh/gh-workflows/setup@7ee65724fff02bdd5be29944405ec80b8bd884f8  # v1.42.0
+      - uses: hugoh/gh-workflows/setup@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
 
       - name: Build package
         run: uv build
