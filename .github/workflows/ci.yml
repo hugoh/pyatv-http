@@ -20,11 +20,11 @@ jobs:
       packages: read
       statuses: write
     steps:
-      - uses: hugoh/gh-workflows/setup@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
+      - uses: hugoh/gh-workflows/setup@efe520da042a5a062a4c4c0010ccdcf4193e91f7  # v1.50.1
       - run: uv sync
       - run: uv run pytest
       - run: mise run pages-build
-      - uses: hugoh/gh-workflows/hk-check@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
+      - uses: hugoh/gh-workflows/hk-check@efe520da042a5a062a4c4c0010ccdcf4193e91f7  # v1.50.1
 
   ci-gate:
     if: always()
@@ -86,7 +86,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.new_tag }}
 
-      - uses: hugoh/gh-workflows/setup@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
+      - uses: hugoh/gh-workflows/setup@efe520da042a5a062a4c4c0010ccdcf4193e91f7  # v1.50.1
 
       - name: Build package
         run: uv build
@@ -97,7 +97,7 @@ jobs:
   publish-docs:
     needs: release
     if: needs.release.outputs.new_tag != ''
-    uses: hugoh/gh-workflows/.github/workflows/pages.yml@b6de28b251bf293079c8ca2da5937070fd4e5dd7  # v1.44.0
+    uses: hugoh/gh-workflows/.github/workflows/pages.yml@efe520da042a5a062a4c4c0010ccdcf4193e91f7  # v1.50.1
     with:
       ref: ${{ needs.release.outputs.new_tag }}
     permissions:
