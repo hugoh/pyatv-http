@@ -20,7 +20,7 @@ cp -r "$work/site" site
 
 [tools]
 uv = "0.13.14"
-hk = "2.16.0"
+hk = "2.17.0"
 biome = "2.6.10"
 jactionlint = "2.7.1"
 pinact = "5.0.2"
